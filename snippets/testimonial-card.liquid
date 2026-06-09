@@ -1,0 +1,38 @@
+<div class="testimonial-card">
+	<div class="testimonial-card__header">
+		{% if image %}
+			<div class="testimonial-card__image-container">
+					<img
+						class="testimonial-card__image"
+						src="{{ image | image_url: width: 200 }}"
+						alt="{{ name }}"
+						width="20px"
+						height="20px"
+						loading="lazy"
+					>
+			</div>
+			{% else %}
+			<div class="testimonial-card__image-container">
+				{{ 'product-1' | placeholder_svg_tag }}
+			</div>
+		{% endif %}
+		<div class="testimonial-card__text-container">
+			{% if name != blank %}
+			<p class="testimonial-card__name">{{ name }}</p>
+			{% endif %}
+			{% if title != blank %}
+				<p class="testimonial-card__title">{{ title }}</p>
+			{% endif %}
+		</div>
+
+	</div>
+
+	<div class="testimonial-card__stars">
+		{% render 'testimonial-stars', rating: rating %}
+	</div>
+
+  <div class="testimonial-card__body">
+    {{ body }}
+  </div>
+
+</div>
